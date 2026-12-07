@@ -122,6 +122,7 @@ jobs:
       - name: Upload native library
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: ${{ matrix.native_artifact }}
           path: ${{ matrix.native_path }}
           if-no-files-found: error
@@ -193,6 +194,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: recompiler-differential-artifacts-${{ matrix.name }}
           path: ${{ runner.temp }}/recompiler-differential-artifacts
           if-no-files-found: ignore
