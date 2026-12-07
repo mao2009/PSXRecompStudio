@@ -196,6 +196,7 @@ jobs:
       - name: Upload release package
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: release-${{ matrix.rid }}
           path: dist/package/*
           if-no-files-found: error
