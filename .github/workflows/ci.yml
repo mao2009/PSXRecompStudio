@@ -118,6 +118,7 @@ jobs:
         if: needs.changes.outputs.docs_only != 'true'
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: psxrecomp-native-linux-x64
           path: build/native/libPSXRecomp.Native.so
           if-no-files-found: error
@@ -187,6 +188,7 @@ jobs:
         if: needs.changes.outputs.docs_only != 'true' && failure()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: recompiler-differential-artifacts
           path: ${{ runner.temp }}/recompiler-differential-artifacts
           if-no-files-found: ignore
